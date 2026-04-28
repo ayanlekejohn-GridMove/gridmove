@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GRIDMOVE — Open Source EV e-hailing grant application for the O'Shaughnessy Fellowship 2026" />
+  <title>GRIDMOVE — OSV Grant Application 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary:      #0f172a;
+      --color-accent:       #0ea5e9;
+      --color-accent-dark:  #0284c7;
+      --color-text:         #334155;
+      --color-text-muted:   #64748b;
+      --color-bg:           #f8fafc;
+      --color-bg-alt:       #f1f5f9;
+      --color-border:       #cbd5e1;
+      --color-border-light: #e2e8f0;
+      --color-white:        #ffffff;
+      --color-amber:        #f59e0b;
+      --color-green:        #059669;
+      --max-width:          800px;
+      --font:               'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      background: var(--color-accent); color: var(--color-white);
+      padding: 0.5rem 1rem; text-decoration: none; font-weight: 600; z-index: 200;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Wrapper ── */
+    .wrapper { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Site header ── */
+    .site-header {
+      background: var(--color-primary);
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 2px solid var(--color-accent);
+    }
+    .site-header .inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; height: 3.25rem;
+    }
+    .wordmark {
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--color-white); text-decoration: none;
+    }
+    .wordmark span { color: var(--color-accent); }
+
+    .site-nav { display: flex; gap: 1.25rem; list-style: none; flex-wrap: wrap; }
+    .site-nav a {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+      color: #94a3b8; text-decoration: none; text-transform: uppercase;
+    }
+    .site-nav a:hover, .site-nav a:focus { color: var(--color-white); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--color-primary); color: var(--color-white);
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 3px solid var(--color-accent);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      padding: 0.22rem 0.7rem; margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.75rem, 9vw, 4.5rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1;
+      color: var(--color-white); margin-bottom: 1.1rem;
+    }
+    .hero h1 .ac { color: var(--color-accent); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: #94a3b8; max-width: 580px;
+      margin-bottom: 2rem; line-height: 1.6;
+    }
+    .hero-note {
+      font-size: 0.82rem; color: #64748b;
+      border-top: 1px solid #1e293b; padding-top: 1.1rem;
+    }
+    .hero-note em { font-style: normal; color: #94a3b8; }
+
+    /* ── Sections ── */
+    .section { padding: 3.25rem 0; border-bottom: 1px solid var(--color-border-light); }
+    .section:last-of-type { border-bottom: none; }
+
+    .sec-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: 0.4rem;
+    }
+    .section h2 {
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--color-primary); margin-bottom: 1.1rem;
+      letter-spacing: -0.01em; line-height: 1.3;
+    }
+
+    p { margin-bottom: 0.9rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Problem columns ── */
+    .prob-cols {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 1.1rem;
+    }
+    .prob-box {
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-top: 3px solid var(--color-primary);
+      padding: 1.1rem 1.25rem;
+    }
+    .prob-box h3 {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .prob-box ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+    .prob-box li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.88rem; color: var(--color-text);
+    }
+    .prob-box li::before {
+      content: ''; display: block; flex-shrink: 0;
+      width: 5px; height: 5px; background: var(--color-accent);
+      border-radius: 50%; margin-top: 0.58rem;
+    }
+    .prob-callout {
+      margin-top: 1.1rem; padding: 1rem 1.25rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-left: 3px solid var(--color-accent);
+      font-size: 0.93rem; font-style: italic; color: var(--color-text-muted);
+    }
+
+    /* ── Steps ── */
+    .steps { display: flex; flex-direction: column; gap: 0.75rem; }
+    .step {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      padding: 1rem 1.25rem;
+    }
+    .step-letter {
+      flex-shrink: 0; width: 1.75rem; height: 1.75rem;
+      background: var(--color-primary); color: var(--color-white);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+      display: flex; align-items: center; justify-content: center;
+      text-transform: uppercase;
+    }
+    .step-body strong {
+      font-weight: 700; color: var(--color-primary);
+      display: block; margin-bottom: 0.2rem;
+    }
+    .step-body span { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.55; }
+
+    .innovation-box {
+      margin-top: 1.25rem; padding: 1rem 1.25rem;
+      background: var(--color-primary);
+      border-left: 3px solid var(--color-accent);
+    }
+    .innovation-box .inn-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: 0.4rem;
+    }
+    .innovation-box p { font-size: 0.9rem; color: #94a3b8; margin: 0; }
+    .innovation-box p strong { color: var(--color-white); }
+
+    /* ── Differentiation grid ── */
+    .diff-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; margin-top: 0.75rem;
+    }
+    .diff-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-top: 3px solid var(--color-accent);
+      padding: 1.1rem;
+    }
+    .diff-card .dc-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: 0.35rem;
+    }
+    .diff-card h3 {
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--color-primary); margin-bottom: 0.35rem;
+    }
+    .diff-card p { font-size: 0.85rem; color: var(--color-text-muted); margin: 0; line-height: 1.55; }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--color-border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--color-white); }
+    thead { background: var(--color-primary); color: var(--color-white); }
+    thead th {
+      padding: 0.8rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    tbody tr:nth-child(odd)  { background: var(--color-white); }
+    tbody tr:nth-child(even) { background: var(--color-bg-alt); }
+    tbody td {
+      padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-border-light);
+      color: var(--color-text); vertical-align: middle;
+    }
+    tbody td:first-child { font-weight: 600; color: var(--color-primary); }
+    tbody tr:last-child td { border-bottom: none; }
+    .gm-col { color: var(--color-accent-dark) !important; font-weight: 700 !important; }
+    table caption {
+      caption-side: bottom; text-align: left;
+      padding: 0.6rem 1rem; font-size: 0.75rem; color: var(--color-text-muted);
+      background: var(--color-bg-alt); border-top: 1px solid var(--color-border-light);
+    }
+
+    /* ── Why Now ── */
+    .why-list {
+      list-style: none; padding: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .why-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      padding: 0.85rem 1rem; font-size: 0.9rem;
+    }
+    .why-list li::before {
+      content: '→'; color: var(--color-accent);
+      font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── Roadmap ── */
+    .roadmap { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .roadmap::before {
+      content: ''; position: absolute;
+      left: 5.8rem; top: 0; bottom: 0;
+      width: 2px; background: var(--color-border-light);
+    }
+    .rm-item {
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      position: relative; padding-bottom: 2rem;
+    }
+    .rm-item:last-child { padding-bottom: 0; }
+    .rm-marker {
+      display: flex; flex-direction: column; align-items: flex-end;
+      flex-shrink: 0; width: 5.8rem;
+    }
+    .rm-tag {
+      font-size: 0.63rem; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--color-white);
+      background: var(--color-primary); padding: 0.2rem 0.5rem;
+      white-space: nowrap;
+    }
+    .rm-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--color-accent);
+      margin-top: 0.5rem; margin-right: -1px;
+      position: relative; z-index: 1;
+    }
+    .rm-content { padding-top: 0.1rem; flex: 1; }
+    .rm-content h3 {
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--color-primary); margin-bottom: 0.2rem;
+    }
+    .rm-content p { font-size: 0.88rem; color: var(--color-text-muted); margin: 0; }
+
+    /* ── Risks ── */
+    .risk-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+    .risk-item {
+      padding: 1rem 1.25rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      border-left: 3px solid var(--color-amber);
+    }
+    .risk-title {
+      font-size: 0.92rem; font-weight: 700;
+      color: var(--color-primary); margin-bottom: 0.3rem;
+    }
+    .risk-mit { font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.55; margin: 0; }
+    .mit-label { font-weight: 700; color: var(--color-green); }
+
+    /* ── Footer ── */
+    footer { background: var(--color-primary); padding: 2.25rem 0; }
+    footer .inner {
+      max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    footer .fw {
+      font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.14em; color: var(--color-white);
+    }
+    footer .fw span { color: var(--color-accent); }
+    footer p { font-size: 0.8rem; color: #64748b; margin: 0; }
+    footer a { color: var(--color-accent); text-decoration: none; font-weight: 500; }
+    footer a:hover, footer a:focus { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .site-nav { display: none; }
+      .hero { padding: 2.75rem 0 2.25rem; }
+      .section { padding: 2.25rem 0; }
+      .prob-cols { grid-template-columns: 1fr; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .why-list { grid-template-columns: 1fr; }
+      .roadmap::before { left: 4.9rem; }
+      .rm-marker { width: 4.9rem; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      .site-header { position: static; border-bottom: 2px solid #000; }
+      .skip-link { display: none; }
+      .hero { background: #fff !important; border-bottom: 2px solid #000; padding: 2rem 0 1.5rem; }
+      .hero h1, .hero-subtitle, .hero-note, .hero-eyebrow { color: #000 !important; }
+      .hero h1 .ac { color: #000 !important; }
+      .hero-eyebrow { border-color: #000; color: #000; }
+      .wordmark, .wordmark span { color: #000 !important; }
+      body { background: #fff !important; }
+      .innovation-box { background: #f1f5f9 !important; }
+      .innovation-box p, .innovation-box p strong, .innovation-box .inn-label { color: #000 !important; }
+      .step-letter { background: #000 !important; }
+      thead { background: #000 !important; }
+      footer { background: #fff !important; border-top: 1px solid #ccc; }
+      footer .fw, footer .fw span, footer p { color: #000 !important; }
+      a { color: #000 !important; }
+      .roadmap::before { background: #ccc; }
+      .rm-tag { background: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Header ── -->
+<header class="site-header" role="banner">
+  <div class="inner">
+    <a href="#" class="wordmark" aria-label="GRIDMOVE home">GRID<span>MOVE</span></a>
+    <nav aria-label="Page sections">
+      <ul class="site-nav">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#different">Different</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#why-now">Why Now</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#risks">Risks</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrapper">
+    <div class="hero-eyebrow" aria-hidden="true">Grant Application · OSV 2026</div>
+    <h1 id="hero-title">GRID<span class="ac">MOVE</span></h1>
+    <p class="hero-subtitle">
+      Open Source EV e-hailing that cuts fares by 40% and doubles vehicle utilization across emerging cities.
+    </p>
+    <p class="hero-note">
+      <em>Submitted for consideration for the</em> O'Shaughnessy Fellowship (OSV), 2026
+    </p>
+  </div>
+</section>
+
+<!-- ── Main ── -->
+<main id="main-content">
+
+  <!-- 1. The Core Problem -->
+  <section class="section" id="problem" aria-labelledby="prob-heading">
+    <div class="wrapper">
+      <p class="sec-label">01 · Context</p>
+      <h2 id="prob-heading">The Core Problem</h2>
+      <p>
+        Urban transportation across emerging cities is structurally inefficient. In cities like Ibadan, mobility is defined by high and volatile fuel costs, fragmented and uncoordinated transport networks, low vehicle utilization efficiency, unsafe driving practices, and weak energy infrastructure. Most commuters rely on systems that are unpredictable in cost, inefficient in operation, and unsafe in execution.
+      </p>
+      <div class="prob-cols" aria-label="Problem dimensions">
+        <div class="prob-box">
+          <h3>The Infrastructure Fails</h3>
+          <ul>
+            <li>High and volatile fuel costs</li>
+            <li>Fragmented, uncoordinated networks</li>
+            <li>Low vehicle utilization efficiency</li>
+            <li>Unsafe driving practices</li>
+            <li>Weak energy infrastructure</li>
+          </ul>
+        </div>
+        <div class="prob-box">
+          <h3>The Commuter Bears It</h3>
+          <ul>
+            <li>Unpredictable journey costs</li>
+            <li>Operationally inefficient service</li>
+            <li>Unsafe execution and oversight</li>
+            <li>No viable low-cost EV alternative</li>
+            <li>No structured accountability</li>
+          </ul>
+        </div>
+      </div>
+      <p class="prob-callout" role="note">
+        "At the core of this problem is not just transport — it is energy mismanagement combined with unstructured operations."
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. How It Works -->
+  <section class="section" id="how-it-works" aria-labelledby="how-heading">
+    <div class="wrapper">
+      <p class="sec-label">02 · Technology</p>
+      <h2 id="how-heading">How It Works</h2>
+      <ol class="steps" aria-label="GRIDMOVE system process">
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">A</span>
+          <div class="step-body">
+            <strong>Route Request</strong>
+            <span>A user inputs a route — for example, Ojoo → Dugbe — via the GRIDMOVE app or USSD interface on any mobile device.</span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">B</span>
+          <div class="step-body">
+            <strong>Route Clustering</strong>
+            <span>Incoming ride requests are grouped into 200m geofences to form semi-structured route clusters. The system matches each request with nearby vehicles and passengers travelling similar routes.</span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">C</span>
+          <div class="step-body">
+            <strong>Shared-Ride Matching</strong>
+            <span>Passengers with similar routes are matched with a maximum 90-second detour. Groups of 2–3 passengers are formed dynamically. Vehicles follow semi-structured route clusters for maximum efficiency.</span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">D</span>
+          <div class="step-body">
+            <strong>Battery Swapping</strong>
+            <span>Vehicles swap batteries in minutes at designated stations, avoiding hours of downtime and keeping vehicles earning throughout the day.</span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-letter" aria-hidden="true">E</span>
+          <div class="step-body">
+            <strong>Human Systems</strong>
+            <span>Structured driver training, working-hour limits, and performance monitoring improve safety and service quality across every trip.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="innovation-box" role="note" aria-label="Key innovation">
+        <p class="inn-label">Key Innovation</p>
+        <p>
+          <strong>Route clustering + shared-ride matching + battery swapping</strong> creates a system combining the efficiency of buses, the flexibility of ride-hailing, the affordability of informal transport, and the sustainability of electric mobility.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What Makes GridMove Different -->
+  <section class="section" id="different" aria-labelledby="diff-heading">
+    <div class="wrapper">
+      <p class="sec-label">03 · Differentiation</p>
+      <h2 id="diff-heading">What Makes GridMove Different</h2>
+      <p>
+        GridMove is not a ride-hailing clone or a simple EV deployment. It is an energy-first mobility system, a data-driven operations platform, and a human-centred transport model — built from first principles for emerging-city realities.
+      </p>
+      <div class="diff-grid" aria-label="Three differentiating pillars">
+        <div class="diff-card">
+          <p class="dc-label">Pillar 01</p>
+          <h3>Energy-First Mobility</h3>
+          <p>Battery swapping and route clustering are co-designed to minimise energy cost per passenger kilometre — not simply to retrofit EVs onto existing informal routes.</p>
+        </div>
+        <div class="diff-card">
+          <p class="dc-label">Pillar 02</p>
+          <h3>Data-Driven Operations</h3>
+          <p>Real-time route optimisation, driver performance monitoring, and energy usage analytics are core operational functions, not optional reporting layers.</p>
+        </div>
+        <div class="diff-card">
+          <p class="dc-label">Pillar 03</p>
+          <h3>Human-Centred Model</h3>
+          <p>Structured driver training, working-hour protections, and cooperative governance put driver welfare and community accountability at the centre of the business model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Expected Outcomes -->
+  <section class="section" id="outcomes" aria-labelledby="out-heading">
+    <div class="wrapper">
+      <p class="sec-label">04 · Impact Projections</p>
+      <h2 id="out-heading">Expected Outcomes</h2>
+      <div class="table-wrap" role="region" aria-label="Platform comparison: Informal Okada vs Bolt/Uber vs GridMove" tabindex="0">
+        <table>
+          <caption>Projections modelled against Ibadan baseline data. GridMove figures represent median estimates under pilot operating conditions.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Informal Okada</th>
+              <th scope="col">Bolt / Uber</th>
+              <th scope="col">GridMove (Projected)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fare per passenger km</td>
+              <td>₦120</td>
+              <td>₦280</td>
+              <td class="gm-col">₦75</td>
+            </tr>
+            <tr>
+              <td>Average vehicle utilization</td>
+              <td>21%</td>
+              <td>18%</td>
+              <td class="gm-col">42%</td>
+            </tr>
+            <tr>
+              <td>Emissions per passenger km</td>
+              <td>180 g CO₂e</td>
+              <td>210 g CO₂e</td>
+              <td class="gm-col">45 g CO₂e</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Why Now -->
+  <section class="section" id="why-now" aria-labelledby="why-heading">
+    <div class="wrapper">
+      <p class="sec-label">05 · Timing</p>
+      <h2 id="why-heading">Why Now</h2>
+      <p>Four converging forces make 2026 the critical window for deploying an energy-first shared EV system in Nigerian cities.</p>
+      <ul class="why-list" aria-label="Reasons for urgency">
+        <li>Rising fuel prices erode household mobility budgets, creating acute demand for cheaper alternatives at scale.</li>
+        <li>Increasing urban population density makes shared-route clustering economically viable for the first time in mid-size cities.</li>
+        <li>Growing need for cost-efficient transport creates political will and user readiness for a structured new model.</li>
+        <li>Advancements in battery and EV technology have brought swap-station infrastructure within reach of emerging markets.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. 12-Month Roadmap -->
+  <section class="section" id="roadmap" aria-labelledby="rm-heading">
+    <div class="wrapper">
+      <p class="sec-label">06 · Plan</p>
+      <h2 id="rm-heading">12-Month Roadmap</h2>
+      <ol class="roadmap" aria-label="Project milestones">
+        <li class="rm-item">
+          <div class="rm-marker" aria-hidden="true">
+            <span class="rm-tag">Months 1–3</span>
+            <span class="rm-dot"></span>
+          </div>
+          <div class="rm-content">
+            <h3>Foundation &amp; MVP</h3>
+            <p>System refinement, supplier sourcing, MVP app development, driver training programme design, and securing the first swap station location.</p>
+          </div>
+        </li>
+        <li class="rm-item">
+          <div class="rm-marker" aria-hidden="true">
+            <span class="rm-tag">Months 4–6</span>
+            <span class="rm-dot"></span>
+          </div>
+          <div class="rm-content">
+            <h3>Pilot Launch</h3>
+            <p>Deploy the first swap station, launch the pilot fleet of 5–8 vehicles, onboard and train the first cohort of drivers, and begin live fare collection.</p>
+          </div>
+        </li>
+        <li class="rm-item">
+          <div class="rm-marker" aria-hidden="true">
+            <span class="rm-tag">Months 7–9</span>
+            <span class="rm-dot"></span>
+          </div>
+          <div class="rm-content">
+            <h3>Pilot Optimisation</h3>
+            <p>Full pilot operations running. Optimise routing algorithms, energy usage per km, and driver performance metrics against modelled targets.</p>
+          </div>
+        </li>
+        <li class="rm-item">
+          <div class="rm-marker" aria-hidden="true">
+            <span class="rm-tag">Months 10–12</span>
+            <span class="rm-dot"></span>
+          </div>
+          <div class="rm-content">
+            <h3>Expansion &amp; Scale Preparation</h3>
+            <p>Expand fleet, refine the operational model based on nine months of real-world data, and prepare governance structures for city-wide rollout.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Known Risks & Mitigations -->
+  <section class="section" id="risks" aria-labelledby="risk-heading">
+    <div class="wrapper">
+      <p class="sec-label">07 · Diligence</p>
+      <h2 id="risk-heading">Known Risks &amp; Mitigations</h2>
+      <ul class="risk-list" aria-label="Project risks and mitigations">
+        <li class="risk-item">
+          <p class="risk-title">Passenger acceptance of detours</p>
+          <p class="risk-mit">
+            <span class="mit-label">Mitigation:</span> There is a risk that passengers will refuse the 90-second maximum detour cap. We will measure acceptance during the first four weeks of the pilot and adjust the cap up or down accordingly based on observed behaviour.
+          </p>
+        </li>
+        <li class="risk-item">
+          <p class="risk-title">Utilization variability</p>
+          <p class="risk-mit">
+            <span class="mit-label">Mitigation:</span> Actual achieved utilization may reach 32% rather than the modelled 42%. At 32% utilization the system is still operationally break-even — this floor has been verified in the financial model.
+          </p>
+        </li>
+        <li class="risk-item">
+          <p class="risk-title">Battery degradation</p>
+          <p class="risk-mit">
+            <span class="mit-label">Mitigation:</span> Battery degradation may run 15% higher than modelled under continuous high utilization. A 20% budget contingency has been allocated specifically for this scenario.
+          </p>
+        </li>
+        <li class="risk-item">
+          <p class="risk-title">Specialist capacity — machine learning</p>
+          <p class="risk-mit">
+            <span class="mit-label">Mitigation:</span> We do not currently have an in-house machine learning specialist. This role will be contracted on a time-and-materials basis for the first six months while we evaluate the long-term requirement.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer role="contentinfo">
+  <div class="inner">
+    <p class="fw">GRID<span>MOVE</span></p>
+    <p>All content on this website is true and accurate as of the OSV grant submission date.</p>
+    <p>
+      Source code and documentation:
+      <a href="https://github.com/gridmove/gridmove" target="_blank" rel="noopener noreferrer"
+         aria-label="GRIDMOVE GitHub repository (opens in new tab)">
+        github.com/gridmove/gridmove
+      </a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
